@@ -1,0 +1,14 @@
+{
+  "name": "skyhouse-part3-bug-hunt",
+  "version": "1.0.0",
+  "private": true,
+  "main": "campaign-dashboard.js",
+  "scripts": {
+    "start": "node campaign-dashboard.js",
+    "start:original": "node original/campaign-dashboard.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "express": "^4.21.2"
+  }
+}
