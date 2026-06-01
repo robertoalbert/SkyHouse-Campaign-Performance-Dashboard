@@ -68,6 +68,10 @@ app.get('/api/summary', async (_req, res) => {
 
 app.use('/api', createIntegrationsRouter(getCampaigns));
 
-app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`API running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

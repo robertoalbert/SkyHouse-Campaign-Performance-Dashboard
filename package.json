@@ -1,0 +1,6 @@
+{
+  "name": "skyhouse-campaign-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkyHouse campaign performance dashboard — frontend + API"
+}

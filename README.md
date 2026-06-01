@@ -70,3 +70,23 @@ See [docs/PART2.md](docs/PART2.md) for Option A/B rationale (for your written su
 - **Option B:** **USD Market Rates** panel at the bottom (Frankfurter API, no key required).
 
 Set `OPENAI_API_KEY` in `backend/.env` before using Campaign Insights.
+
+## Deploy to Vercel
+
+Both the React UI and Express API deploy as a **single Vercel project** from the repo root.
+
+1. Push the repo to GitHub (or GitLab/Bitbucket).
+2. Import the project in [Vercel](https://vercel.com/new).
+3. Leave **Root Directory** as `.` (repo root). Vercel reads `vercel.json` for build settings.
+4. Add environment variables in **Project → Settings → Environment Variables**:
+   - `OPENAI_API_KEY` — required for Campaign Insights (Part 2A)
+   - `OPENAI_MODEL` — optional, defaults to `gpt-4o-mini`
+5. Deploy.
+
+Production requests to `/api/*` are handled by the serverless Express app; the static frontend is served from `frontend/dist`. Local dev still uses the Vite proxy to `localhost:3001`.
+
+```bash
+# Optional: deploy from CLI
+npm i -g vercel
+vercel
+```
